@@ -12,6 +12,11 @@ on:
         type: choice
         options: [Suresh, Anu, Chetan, Vidya]
         default: Suresh
+      shape:
+        description: "vertical = Shorts/Reels (9:16) · landscape = regular YouTube/Facebook video (16:9)"
+        type: choice
+        options: [vertical, landscape]
+        default: vertical
 
 jobs:
   video:
@@ -56,11 +61,12 @@ jobs:
       - name: Make video
         env:
           SPEAKER: ${{ github.event.inputs.speaker }}
+          SHAPE: ${{ github.event.inputs.shape }}
         run: python scripts/make_video.py --topic "${{ github.event.inputs.topic }}"
 
       - name: Download the video from here (kept 7 days)
         uses: actions/upload-artifact@v4
         with:
-          name: karunaada-${{ github.event.inputs.topic }}-${{ github.event.inputs.speaker }}
+          name: karunaada-${{ github.event.inputs.topic }}-${{ github.event.inputs.speaker }}-${{ github.event.inputs.shape || 'vertical' }}
           path: out/
           retention-days: 7
