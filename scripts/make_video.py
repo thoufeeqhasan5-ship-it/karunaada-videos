@@ -18,7 +18,28 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK, OUT = ROOT / "work", ROOT / "out"
 FPS, W, H = 30, 1080, 1920
 LEAD, GAP, END_CARD = 0.45, 0.30, 2.6
-UA = {"User-Agent": "KarunaadaKaigannadiBot/1.0 (https://github.com; Kannada heritage shorts)"}
+UA = {"User-Agent": "KarunaadaKaigannadiBot/1.1 (https://github.com/thoufeeqhasan5-ship-it/karunaada-videos; "
+                    "Kannada heritage videos) python-requests"}
+
+
+def polite_get(url, **kw):
+    """GET from Wikimedia, waiting and retrying when it says 'too many requests' (429) or is busy (5xx)."""
+    import requests
+    wait = 5.0
+    for attempt in range(7):
+        time.sleep(1.0)                                  # be gentle: about one request a second
+        r = requests.get(url, headers=UA, **kw)
+        if r.status_code != 429 and r.status_code < 500:
+            r.raise_for_status()
+            return r
+        ra = r.headers.get("Retry-After", "")
+        delay = float(ra) if ra.replace(".", "", 1).isdigit() else wait
+        delay = min(max(delay, wait), 90.0)
+        log(f"Wikimedia said {r.status_code}, waiting {delay:.0f}s and trying again ({attempt + 1}/6)")
+        time.sleep(delay)
+        wait = min(wait * 2, 90.0)
+    r.raise_for_status()
+    return r
 OK_LICENCE = re.compile(r"^(cc0|public domain|pd|cc by(-sa)?( \d\.\d)?( [a-z\-]+)?|cc-by(-sa)?-\d\.\d.*)$", re.I)
 
 
@@ -107,7 +128,7 @@ def tts_test(phrases, outdir):
 # ---------------------------------------------------------------- photos
 def commons_search(query, n=25):
     import requests
-    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=60, params={
+    r = polite_get("https://commons.wikimedia.org/w/api.php", timeout=60, params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
         "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
         "iiurlwidth": 1600})
@@ -143,11 +164,13 @@ def fetch_photos(shots, outdir):
             if chosen:
                 break
         if not chosen:
-            log(f"shot {k}: no free photo found, reusing previous")
-            got.append(got[-1] if got else None); continue
+            have = [g for g in got if g]
+            again = have[k % len(have)] if have else None      # spread repeats over all earlier photos
+            log(f"shot {k}: no free photo found, reusing an earlier one")
+            got.append(again); continue
         used.add(chosen["title"])
         path = outdir / f"photo_{k:02d}.jpg"
-        r = requests.get(chosen["url"], headers=UA, timeout=120); r.raise_for_status()
+        r = polite_get(chosen["url"], timeout=120)
         path.write_bytes(r.content)
         chosen["path"] = path
         log(f"shot {k}: {chosen['title']} ({chosen['licence']}, {chosen['artist']})")
