@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Karunaada Kaigannadi — makes one Kannada history short (1080x1920 MP4).
+Karunaada Kaigannadi — makes one Kannada history video: vertical 1080x1920 (default) or landscape 1920x1080 (--landscape).
 
   python scripts/make_video.py --topic 05
   python scripts/make_video.py --topic 05 --speaker Anu
@@ -133,7 +133,7 @@ def fetch_photos(shots, outdir):
     used, got = set(), []
     for k, s in enumerate(shots):
         chosen = None
-        for q in s["q"]:
+        for q in s.get("q", []):
             try:
                 for c in commons_search(q):
                     if c["title"] not in used:
@@ -167,6 +167,37 @@ def test_photos(shots, outdir):
         im.save(p, quality=90)
         got.append({"path": p, "title": f"Test photo {k}", "licence": "CC BY-SA 4.0", "artist": "Test", "page": ""})
     return got
+
+
+# ---------------------------------------------------------------- AI-imagined scenes (clips/<topic>/<NN>.mp4)
+AI_LABEL = "AI ಕಲ್ಪನೆ · AI-imagined scene"
+
+
+def ai_clip_path(topic_id, shot):
+    """The AI video for this shot, if one was uploaded: clips/<topic>/<ai>.mp4 (e.g. clips/57/01.mp4)."""
+    name = str(shot.get("ai", "")).strip()
+    if not name:
+        return None
+    name = name if name.lower().endswith(".mp4") else f"{int(name):02d}.mp4" if name.isdigit() else f"{name}.mp4"
+    path = ROOT / "clips" / str(topic_id) / name
+    return path if path.exists() and path.stat().st_size > 10000 else None
+
+
+def ai_clip(src, seconds, dst):
+    """Fit an AI clip to the narration: crop to 9:16, slow it down a little if the line is longer
+    than the clip (max 1.4x), then hold the last frame. Same film grain as the photos (added later)."""
+    length = max(0.5, dur(src))
+    slow = min(1.4, max(1.0, seconds / length))
+    n = max(1, int(round(seconds * FPS)))
+    run(["ffmpeg", "-y", "-v", "error", "-i", src, "-an",
+         "-vf", f"setpts={slow:.3f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                f"tpad=stop_mode=clone:stop_duration={seconds:.2f},format=yuv420p",
+         "-frames:v", n, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", FPS, dst])
+
+
+def test_ai_clip(dst_src, k):
+    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=size=720x1280:rate=30",
+         "-t", "5", "-c:v", "libx264", "-preset", "veryfast", dst_src])
 
 
 # ---------------------------------------------------------------- moving clips for the opening
@@ -294,7 +325,7 @@ def quick_photo(still, seconds, idx, dst):
 
 
 def compose_still(src, dst):
-    """Photo fitted over a blurred copy of itself, 1080x1920."""
+    """Photo fitted over a blurred copy of itself, filling the W x H frame."""
     from PIL import Image, ImageFilter, ImageEnhance
     im = Image.open(src).convert("RGB")
     bg = im.copy()
@@ -303,14 +334,15 @@ def compose_still(src, dst):
     bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
     bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(40))).enhance(0.55)
     ratio = im.width / im.height
-    if ratio < 0.75:                       # tall photo: fill the frame
+    frame = W / H
+    if 0.8 * frame < ratio < 1.35 * frame:  # photo already close to the frame's shape: fill it
         fg = im.resize((math.ceil(im.width * s), math.ceil(im.height * s)))
         fg = fg.crop(((fg.width - W) // 2, (fg.height - H) // 2, (fg.width - W) // 2 + W, (fg.height - H) // 2 + H))
         bg = fg
     else:                                  # wide photo: fit width, centred
-        fs = min(W / im.width, 1250 / im.height)
+        fs = min(W / im.width, (H * 0.65 if H > W else H) / im.height)
         fg = im.resize((int(im.width * fs), int(im.height * fs)))
-        bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2 - 60))
+        bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2 - (60 if H > W else 0)))
     bg.save(dst, quality=92)
 
 
@@ -454,11 +486,18 @@ def caption_chunks(text, start, end, max_words=3):
 
 
 def main():
+    global W, H
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", required=True)
     ap.add_argument("--speaker", default=os.getenv("SPEAKER", "Suresh"))
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--landscape", action="store_true",
+                    help="16:9 (1920x1080) for regular YouTube videos; default is 9:16 for Shorts/Reels")
     a = ap.parse_args()
+    if a.landscape or os.getenv("SHAPE", "").lower().startswith("land"):
+        a.landscape = True
+        W, H = 1920, 1080
+        log("shape: landscape 1920x1080 (regular YouTube / Facebook video)")
     topic = json.loads((ROOT / "topics" / f"{a.topic}.json").read_text(encoding="utf-8"))
     shutil.rmtree(WORK, ignore_errors=True); WORK.mkdir(parents=True); OUT.mkdir(exist_ok=True)
     phrases, shots = topic["phrases"], topic["shots"]
@@ -572,10 +611,25 @@ def main():
             st = intro
             if en - st < 0.3:           # the whole first slot went to the moving shots
                 continue
+        clip = WORK / f"clip_{j:02d}.mp4"
+        shot = shots[k] if k < len(shots) else {}
+        ai_src = ai_clip_path(topic["id"], shot)
+        if a.test and shot.get("ai") and not ai_src:
+            ai_src = WORK / f"test_ai_{k:02d}.mp4"
+            test_ai_clip(ai_src, k)
+        if ai_src:
+            ai_clip(ai_src, en - st, clip)
+            clips.append(clip)
+            credits.append({"text": AI_LABEL, "start": round(st, 3), "end": round(en, 3)})
+            log(f"shot {k}: AI clip {ai_src.relative_to(ROOT) if ai_src.is_relative_to(ROOT) else ai_src.name}")
+            continue
+        if shot.get("ai"):
+            log(f"shot {k}: AI clip clips/{topic['id']}/{shot['ai']} not uploaded yet - using a real photo")
         p = photos[k] if k < len(photos) else None
         if p is None:
             p = next((x for x in photos if x), None)
-        clip = WORK / f"clip_{j:02d}.mp4"
+        if p is None:
+            raise SystemExit(f"shot {k}: no AI clip and no photo - add 'q' search words or upload the clip")
         camera_shot(p["path"], en - st, j, clip, a.test)
         clips.append(clip)
         credits.append({"text": f"Photo: {p['artist']} · {p['licence']} · Wikimedia Commons" if not a.test else "Photo: test",
@@ -601,7 +655,8 @@ def main():
     hook = {"text": hook_text, "sub": topic.get("hook_sub", "ಕೊನೆಯವರೆಗೂ ನೋಡಿ"),
             "start": 0.0, "end": round(max(2.2, first_end), 3)}
     cards = [c for c in cards if c["start"] >= hook["end"] - 0.05]   # no small card under the hook
-    data = {"endStart": round(end_start, 3), "cards": cards, "caps": caps, "credits": credits, "hook": hook}
+    data = {"endStart": round(end_start, 3), "cards": cards, "caps": caps, "credits": credits, "hook": hook,
+            "landscape": bool(a.landscape)}
     frames = WORK / "frames"; frames.mkdir()
     render_overlay(data, total_dur, frames)
 
@@ -623,7 +678,7 @@ def main():
          "-movflags", "+faststart", OUT / "video.mp4"])
 
     (OUT / "caption.txt").write_text(topic.get("caption", ""), encoding="utf-8")
-    (OUT / "credits.txt").write_text("\n".join(
+    (OUT / "credits.txt").write_text(("Scenes marked 'AI ಕಲ್ಪನೆ' are AI-generated imagination, not real footage.\n" if any(c["text"] == AI_LABEL for c in credits) else "") + "\n".join(
         f"{p['title']} — {p['artist']} — {p['licence']} — {p['page']}" for p in list(motion) + [x for x in photos if x]),
         encoding="utf-8")
     log(f"done: out/video.mp4 ({total_dur:.1f}s), voice: {'own recording' if own else a.speaker}")
