@@ -1,0 +1,17 @@
+name: Fetch poster photos (one-off)
+on:
+  push:
+    branches: [posters]
+    paths: [posters/fetch.py]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python posters/fetch.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add posters && git commit -m "Poster photos from Wikimedia Commons" && git push
