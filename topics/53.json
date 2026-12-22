@@ -4,43 +4,84 @@
  "title_en": "Virupaksha Temple, Hampi",
  "phrases": [
   {
-   "text": "ಒಂದು ಕತ್ತಲ ಕೋಣೆ… ಗೋಡೆಯ ಮೇಲೆ ಗೋಪುರದ ತಲೆಕೆಳಗಾದ ನೆರಳು!",
-   "shot": 2,
-   "card": "ತಲೆಕೆಳಗಾದ ನೆರಳು"
+   "text": "ಕತ್ತಲ ಕೋಣೆಯ ಗೋಡೆಯ ಮೇಲೆ… ತಲೆಕೆಳಗಾದ ಗೋಪುರ!",
+   "shot": 2
+  },
+  {
+   "text": "ಕ್ಯಾಮೆರಾ ಬರುವ ಶತಮಾನಗಳ ಮೊದಲೇ!",
+   "shot": 0
   },
   {
    "text": "ಇದು ಹಂಪಿಯ ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ.",
+   "shot": 1,
+   "card": "ವಿರೂಪಾಕ್ಷ"
+  },
+  {
+   "text": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯಕ್ಕಿಂತಲೂ ಹಳೆಯ ಈ ದೇವಾಲಯದ ಮೂಲ ಏಳನೇ ಶತಮಾನಕ್ಕೆ ಹೋಗುತ್ತದೆ ಎನ್ನಲಾಗುತ್ತದೆ.",
+   "shot": 4,
+   "card": "7ನೇ ಶತಮಾನ"
+  },
+  {
+   "text": "ಹಂಪಿ ಅವಶೇಷವಾದರೂ, ಇಲ್ಲಿ ಪೂಜೆ ಎಂದೂ ನಿಲ್ಲಲಿಲ್ಲ. ಇಂದಿಗೂ ನಡೆಯುತ್ತಿದೆ.",
+   "shot": 7
+  },
+  {
+   "text": "ಇದರ ಮುಖ್ಯ ಗೋಪುರ ಸುಮಾರು ಐವತ್ತು ಮೀಟರ್ ಎತ್ತರ.",
    "shot": 0,
-   "card": "ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ"
+   "card": "≈ 50 ಮೀ ಗೋಪುರ"
   },
   {
-   "text": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯಕ್ಕಿಂತಲೂ ಹಳೆಯದಾದ ಈ ದೇವಾಲಯದಲ್ಲಿ ಇಂದಿಗೂ ಪೂಜೆ ನಡೆಯುತ್ತದೆ.",
-   "shot": 0,
-   "card": "ಇಂದಿಗೂ ಪೂಜೆ"
+   "text": "ಕೃಷ್ಣದೇವರಾಯ ತನ್ನ ಪಟ್ಟಾಭಿಷೇಕದ ನೆನಪಿಗೆ ಇಲ್ಲಿ ಒಂದು ಗೋಪುರ ಮತ್ತು ಮಂಟಪ ಕಟ್ಟಿಸಿದ.",
+   "shot": 3,
+   "card": "ಕೃಷ್ಣದೇವರಾಯ"
   },
   {
-   "text": "ಹಂಪಿ ಅವಶೇಷವಾದರೂ, ವಿರೂಪಾಕ್ಷ ಎಂದೂ ಬದುಕು ನಿಲ್ಲಿಸಲಿಲ್ಲ.",
-   "shot": 1
+   "text": "ಆದರೆ ಇಲ್ಲಿನ ಅತಿ ದೊಡ್ಡ ಅಚ್ಚರಿ ಒಂದು ಕತ್ತಲ ಕೋಣೆಯಲ್ಲಿದೆ.",
+   "shot": 5,
+   "card": "ಅಚ್ಚರಿ",
+   "pause_after": 0.4
   },
   {
-   "text": "ದೇವಾಲಯದ ಒಳಗಿನ ಒಂದು ಕೋಣೆಯಲ್ಲಿ, ಗೋಡೆಯ ಒಂದು ಸಣ್ಣ ತೆರೆಯುವಿಕೆಯಿಂದ ಬೆಳಕು ಬರುತ್ತದೆ.",
+   "text": "ಗೋಡೆಯ ಒಂದು ಸಣ್ಣ ಕಿಂಡಿಯಿಂದ ಬೆಳಕು ಒಳಗೆ ಬರುತ್ತದೆ.",
    "shot": 2
   },
   {
    "text": "ಆ ಬೆಳಕು ಎದುರಿನ ಗೋಡೆಯ ಮೇಲೆ ಮುಖ್ಯ ಗೋಪುರದ ತಲೆಕೆಳಗಾದ ಚಿತ್ರ ಮೂಡಿಸುತ್ತದೆ.",
    "shot": 2,
-   "card": "ಪಿನ್‌ಹೋಲ್ ಕ್ಯಾಮರಾ"
+   "card": "ತಲೆಕೆಳಗಾದ ನೆರಳು"
   },
   {
-   "text": "ಇದು ಪಿನ್‌ಹೋಲ್ ಕ್ಯಾಮರಾದ ತತ್ವ. ನಮ್ಮ ಶಿಲ್ಪಿಗಳಿಗೆ ಬೆಳಕಿನ ವಿಜ್ಞಾನ ಗೊತ್ತಿತ್ತೇ?",
-   "shot": 1
+   "text": "ಇದೇ ಪಿನ್‌ಹೋಲ್ ಕ್ಯಾಮೆರಾದ ತತ್ವ. ನಮ್ಮ ಕಣ್ಣುಗಳೂ ಇದೇ ರೀತಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+   "shot": 0,
+   "card": "ಪಿನ್‌ಹೋಲ್ ಕ್ಯಾಮೆರಾ"
   },
   {
-   "text": "ನೀವು ಈ ತಲೆಕೆಳಗಾದ ನೆರಳು ನೋಡಿದ್ದೀರಾ? ಕಾಮೆಂಟ್ ಮಾಡಿ.",
-   "shot": 3
+   "text": "ಇದನ್ನು ಶಿಲ್ಪಿಗಳು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಮಾಡಿದರೋ, ಆಕಸ್ಮಿಕವೋ… ಯಾರಿಗೂ ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ.",
+   "shot": 5,
+   "pause_after": 0.4
+  },
+  {
+   "text": "ಪ್ರತಿ ವರ್ಷ ಇಲ್ಲಿ ವಿರೂಪಾಕ್ಷ ಮತ್ತು ಪಂಪಾದೇವಿಯ ಮದುವೆಯ ಉತ್ಸವ ನಡೆಯುತ್ತದೆ.",
+   "shot": 7,
+   "card": "ವಿವಾಹ ಉತ್ಸವ"
+  },
+  {
+   "text": "ತುಂಗಭದ್ರೆಯ ಹಳೆಯ ಹೆಸರು ಪಂಪಾ. ಅದರಿಂದಲೇ ಹಂಪಿ ಎಂಬ ಹೆಸರು ಬಂತು.",
+   "shot": 6,
+   "card": "ಪಂಪಾ → ಹಂಪಿ"
+  },
+  {
+   "text": "ನೀವು ಈ ತಲೆಕೆಳಗಾದ ನೆರಳು ನೋಡಿದ್ದೀರಾ? ಕಾಮೆಂಟ್ ಮಾಡಿ. ಕರುನಾಡ ಕೈಗನ್ನಡಿ ಫಾಲೋ ಮಾಡಿ.",
+   "shot": 2
   }
  ],
  "shots": [
+  {
+   "q": [
+    "Virupaksha temple gopuram",
+    "Virupaksha temple tower Hampi"
+   ]
+  },
   {
    "q": [
     "Virupaksha Temple Hampi"
@@ -48,20 +89,43 @@
   },
   {
    "q": [
-    "Virupaksha temple gopuram"
+    "Virupaksha temple inverted shadow",
+    "Hampi pinhole camera"
    ]
   },
   {
    "q": [
-    "Hampi Virupaksha inverted shadow",
-    "Virupaksha temple pinhole"
+    "Virupaksha temple mandapa ceiling",
+    "Virupaksha temple ceiling painting"
    ]
   },
   {
    "q": [
+    "Hampi from Hemakuta hill",
     "Hemakuta hill Hampi"
+   ]
+  },
+  {
+   "q": [
+    "Virupaksha temple courtyard",
+    "Virupaksha temple inside"
+   ]
+  },
+  {
+   "q": [
+    "Tungabhadra river Hampi",
+    "Tungabhadra Hampi"
+   ]
+  },
+  {
+   "q": [
+    "Hampi Bazaar",
+    "Virupaksha bazaar"
    ]
   }
  ],
- "caption": "ಗೋಪುರದ ತಲೆಕೆಳಗಾದ ನೆರಳು ಕಾಣುವ ಕೋಣೆ – ಪ್ರಾಚೀನ ಕ್ಯಾಮರಾ? 📸\nಹಂಪಿಯ ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ – ಕರುನಾಡ ಕೈಗನ್ನಡಿಯಲ್ಲಿ.\nನೀವು ಈ ತಲೆಕೆಳಗಾದ ನೆರಳು ನೋಡಿದ್ದೀರಾ? 👇\n\nPhotos: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #ವಿರೂಪಾಕ್ಷ #ಹಂಪಿ #VirupakshaTemple #Hampi #PinholeCamera #Vijayanagara"
+ "caption": "ಗೋಪುರದ ತಲೆಕೆಳಗಾದ ನೆರಳು ಕಾಣುವ ಕೋಣೆ – ಪ್ರಾಚೀನ ಕ್ಯಾಮರಾ? 📸\nಹಂಪಿಯ ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ – ಕರುನಾಡ ಕೈಗನ್ನಡಿಯಲ್ಲಿ.\nನೀವು ಈ ತಲೆಕೆಳಗಾದ ನೆರಳು ನೋಡಿದ್ದೀರಾ? 👇\n\nPhotos: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #ವಿರೂಪಾಕ್ಷ #ಹಂಪಿ #VirupakshaTemple #Hampi #PinholeCamera #Vijayanagara",
+ "hook": "ತಲೆಕೆಳಗಾದ ಗೋಪುರ!",
+ "hook_sub": "ಕ್ಯಾಮೆರಾಕ್ಕಿಂತ ಮೊದಲೇ",
+ "hook_phrases": 2
 }

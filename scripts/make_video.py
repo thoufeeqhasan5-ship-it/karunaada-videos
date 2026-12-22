@@ -672,11 +672,18 @@ def main():
         if ph.get("card"):
             cards.append({"text": ph["card"], "start": round(st, 3), "end": round(min(en + 0.6, end_start), 3)})
         caps += caption_chunks(ph["text"], st, en)
-    # hook screen: the opening line, big in the middle, for the first ~3 s
-    first_end = min(order[1][1] if len(order) > 1 else end_start, 3.2)
+    # hook screen: the opening line, big in the middle.
+    # Topics with "hook_phrases": N keep it up through the first N spoken lines (the 6-second hook),
+    # capped at 6.5 s; older topics keep the short ~3 s hook.
     hook_text = topic.get("hook") or topic["phrases"][0].get("card") or topic.get("title_kn", "")
-    hook = {"text": hook_text, "sub": topic.get("hook_sub", "ಕೊನೆಯವರೆಗೂ ನೋಡಿ"),
-            "start": 0.0, "end": round(max(2.2, first_end), 3)}
+    n_hook = int(topic.get("hook_phrases", 0) or 0)
+    if n_hook > 0:
+        first_end = min(segs[min(n_hook, len(segs)) - 1][1] + 0.15, 6.5, end_start)
+        hook_sub = topic.get("hook_sub", "")
+    else:
+        first_end = min(order[1][1] if len(order) > 1 else end_start, 3.2)
+        hook_sub = topic.get("hook_sub", "ಕೊನೆಯವರೆಗೂ ನೋಡಿ")
+    hook = {"text": hook_text, "sub": hook_sub, "start": 0.0, "end": round(max(2.2, first_end), 3)}
     cards = [c for c in cards if c["start"] >= hook["end"] - 0.05]   # no small card under the hook
     data = {"endStart": round(end_start, 3), "cards": cards, "caps": caps, "credits": credits, "hook": hook,
             "landscape": bool(a.landscape)}
