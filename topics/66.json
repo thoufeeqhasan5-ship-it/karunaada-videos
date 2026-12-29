@@ -1,0 +1,131 @@
+{
+ "id": "66",
+ "title_kn": "ಸಾವಿರ ಕಂಬದ ಬಸದಿ, ಮೂಡುಬಿದಿರೆ",
+ "title_en": "Saavira Kambada Basadi, Moodbidri",
+ "hook": "1000 ಕಂಬ… ಒಂದೂ ಒಂದೇ ರೀತಿ ಇಲ್ಲ!",
+ "hook_sub": "ಜೈನ ಕಾಶಿಯ ಅಚ್ಚರಿ",
+ "hook_phrases": 2,
+ "phrases": [
+  {
+   "text": "ಸಾವಿರ ಕಂಬಗಳು… ಒಂದರಂತೆ ಇನ್ನೊಂದಿಲ್ಲ!",
+   "shot": 3
+  },
+  {
+   "text": "ಇದು ಹೇಗೆ ಸಾಧ್ಯ?",
+   "shot": 4
+  },
+  {
+   "text": "ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆಯ ಮೂಡುಬಿದಿರೆ. ಜೈನ ಕಾಶಿ ಎಂದೇ ಪ್ರಸಿದ್ಧ.",
+   "shot": 2,
+   "card": "ಮೂಡುಬಿದಿರೆ"
+  },
+  {
+   "text": "ಈ ಪುಟ್ಟ ಊರಿನಲ್ಲಿ ಹದಿನೆಂಟು ಜೈನ ಬಸದಿಗಳಿವೆ.",
+   "shot": 5,
+   "card": "18 ಬಸದಿಗಳು"
+  },
+  {
+   "text": "ಅವುಗಳಲ್ಲಿ ಅತ್ಯಂತ ಪ್ರಸಿದ್ಧ… ಸಾವಿರ ಕಂಬದ ಬಸದಿ.",
+   "shot": 0,
+   "card": "ಸಾವಿರ ಕಂಬದ ಬಸದಿ"
+  },
+  {
+   "text": "ಸಾವಿರದ ನಾನೂರ ಮೂವತ್ತರ ಸುಮಾರಿಗೆ ಸ್ಥಳೀಯ ಅರಸ ದೇವರಾಯ ಒಡೆಯರ್ ಇದನ್ನು ಕಟ್ಟಿಸಿದರು ಎನ್ನಲಾಗುತ್ತದೆ.",
+   "shot": 7,
+   "card": "≈ 1430"
+  },
+  {
+   "text": "ತ್ರಿಭುವನ ತಿಲಕ ಚೂಡಾಮಣಿ ಎಂಬ ಸುಂದರ ಹೆಸರೂ ಇದಕ್ಕಿದೆ.",
+   "shot": 1
+  },
+  {
+   "text": "ಆದರೆ ನಿಜವಾದ ಅಚ್ಚರಿ ಒಳಗಿದೆ.",
+   "shot": 0,
+   "pause_after": 0.4
+  },
+  {
+   "text": "ಇಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಕಂಬದ ಮೇಲಿನ ಕೆತ್ತನೆ ಬೇರೆ ಬೇರೆ.",
+   "shot": 3,
+   "card": "ಪ್ರತಿ ಕಂಬ ವಿಭಿನ್ನ"
+  },
+  {
+   "text": "ಹೂವುಗಳು, ಬಳ್ಳಿಗಳು, ಪ್ರಾಣಿಗಳು… ಎರಡು ಕಂಬಗಳಲ್ಲೂ ಒಂದೇ ವಿನ್ಯಾಸ ಸಿಗುವುದಿಲ್ಲ ಎನ್ನುತ್ತಾರೆ.",
+   "shot": 4
+  },
+  {
+   "text": "ಕರಾವಳಿಯ ಭಾರಿ ಮಳೆಗೆ ತಕ್ಕಂತೆ ಇಳಿಜಾರಾದ ಛಾವಣಿ ಇದರ ವಿಶೇಷ.",
+   "shot": 1,
+   "card": "ಇಳಿಜಾರು ಛಾವಣಿ"
+  },
+  {
+   "text": "ಇನ್ನೊಂದು ನಿಧಿ. ಇಲ್ಲಿ ಶತಮಾನಗಳಷ್ಟು ಹಳೆಯ ತಾಳೆಗರಿ ಗ್ರಂಥಗಳನ್ನು ಕಾಪಾಡಲಾಗಿದೆ.",
+   "shot": 6,
+   "card": "ತಾಳೆಗರಿ ಗ್ರಂಥಗಳು"
+  },
+  {
+   "text": "ಜೈನ ಧರ್ಮದ ಅಪರೂಪದ ಧವಳ ಗ್ರಂಥಗಳು ಅವುಗಳಲ್ಲಿ ಪ್ರಸಿದ್ಧ.",
+   "shot": 6,
+   "card": "ಧವಳ ಗ್ರಂಥ"
+  },
+  {
+   "text": "ಕಲ್ಲಿನಲ್ಲಿ ಸಾವಿರ ಕಥೆ, ಗರಿಯಲ್ಲಿ ಶತಮಾನಗಳ ಜ್ಞಾನ… ಇದು ಮೂಡುಬಿದಿರೆ.",
+   "shot": 7,
+   "pause_after": 0.3
+  },
+  {
+   "text": "ನೀವು ಸಾವಿರ ಕಂಬದ ಬಸದಿ ನೋಡಿದ್ದೀರಾ? ಕಾಮೆಂಟ್ ಮಾಡಿ. ಕರುನಾಡ ಕೈಗನ್ನಡಿ ಫಾಲೋ ಮಾಡಿ.",
+   "shot": 0
+  }
+ ],
+ "shots": [
+  {
+   "q": [
+    "Saavira Kambada Basadi",
+    "Thousand Pillar Basadi Moodabidri"
+   ]
+  },
+  {
+   "q": [
+    "Thousand pillar temple Moodabidri",
+    "Chandranatha basadi Moodbidri"
+   ]
+  },
+  {
+   "q": [
+    "Moodabidri",
+    "Moodbidri town"
+   ]
+  },
+  {
+   "q": [
+    "Saavira Kambada Basadi pillars",
+    "Moodabidri basadi pillars"
+   ]
+  },
+  {
+   "q": [
+    "Saavira Kambada Basadi carving",
+    "Moodabidri pillar carving"
+   ]
+  },
+  {
+   "q": [
+    "Moodbidri Jain temple",
+    "Moodabidri basadi"
+   ]
+  },
+  {
+   "q": [
+    "palm leaf manuscript",
+    "palm-leaf manuscript India"
+   ]
+  },
+  {
+   "q": [
+    "Moodabidri Jain basadi",
+    "Jain temple Dakshina Kannada"
+   ]
+  }
+ ],
+ "caption": "1000 ಕಂಬಗಳು… ಒಂದರಂತೆ ಇನ್ನೊಂದಿಲ್ಲ! 🏛️\nಜೈನ ಕಾಶಿ ಮೂಡುಬಿದಿರೆಯ ಸಾವಿರ ಕಂಬದ ಬಸದಿ – ಕಲ್ಲಿನ ಕೆತ್ತನೆ ಮತ್ತು ತಾಳೆಗರಿ ಧವಳ ಗ್ರಂಥಗಳ ನಿಧಿ.\nನೀವು ಸಾವಿರ ಕಂಬದ ಬಸದಿ ನೋಡಿದ್ದೀರಾ? 👇\n\nPhotos: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #Moodbidri #SaaviraKambadaBasadi #JainTemple #DakshinaKannada #ಮೂಡುಬಿದಿರೆ"
+}

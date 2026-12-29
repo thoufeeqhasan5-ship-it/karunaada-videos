@@ -1,0 +1,131 @@
+{
+ "id": "67",
+ "title_kn": "ಸೋಮನಾಥಪುರದ ಕೇಶವ ದೇವಾಲಯ",
+ "title_en": "Keshava Temple, Somanathapura",
+ "hook": "ಶಿಲ್ಪಿಗಳು ಸಹಿ ಹಾಕಿದ ದೇವಾಲಯ!",
+ "hook_sub": "ಯುನೆಸ್ಕೋ ಪರಂಪರೆ · 2023",
+ "hook_phrases": 2,
+ "phrases": [
+  {
+   "text": "ಕಲ್ಲಿನ ಮೇಲೆ ಶಿಲ್ಪಿಗಳ ಸಹಿ!",
+   "shot": 3
+  },
+  {
+   "text": "ಏಳುನೂರು ವರ್ಷಗಳ ನಂತರವೂ!",
+   "shot": 0
+  },
+  {
+   "text": "ಇದು ಮೈಸೂರು ಜಿಲ್ಲೆಯ ಸೋಮನಾಥಪುರದ ಕೇಶವ ದೇವಾಲಯ.",
+   "shot": 2,
+   "card": "ಸೋಮನಾಥಪುರ"
+  },
+  {
+   "text": "ಸಾವಿರದ ಇನ್ನೂರ ಅರವತ್ತೆಂಟರಲ್ಲಿ ಹೊಯ್ಸಳ ದೊರೆ ಮೂರನೇ ನರಸಿಂಹನ ದಂಡನಾಯಕ ಸೋಮನಾಥ ಇದನ್ನು ಕಟ್ಟಿಸಿದ.",
+   "shot": 6,
+   "card": "1268 · ಹೊಯ್ಸಳ"
+  },
+  {
+   "text": "ಅವನ ಹೆಸರಿನಿಂದಲೇ ಈ ಊರಿಗೆ ಸೋಮನಾಥಪುರ ಎಂಬ ಹೆಸರು ಬಂತು.",
+   "shot": 2
+  },
+  {
+   "text": "ದೇವಾಲಯ ನಿಂತಿರುವುದು ನಕ್ಷತ್ರಾಕಾರದ ಎತ್ತರದ ಜಗಲಿಯ ಮೇಲೆ.",
+   "shot": 1,
+   "card": "ನಕ್ಷತ್ರಾಕಾರ"
+  },
+  {
+   "text": "ಒಂದಲ್ಲ, ಮೂರು ಗರ್ಭಗುಡಿಗಳು. ಇದನ್ನು ತ್ರಿಕೂಟ ದೇವಾಲಯ ಎನ್ನುತ್ತಾರೆ.",
+   "shot": 6,
+   "card": "ತ್ರಿಕೂಟ"
+  },
+  {
+   "text": "ಗೋಡೆಗಳ ಮೇಲೆ ಆನೆಗಳು, ಕುದುರೆಗಳು, ರಾಮಾಯಣ ಮಹಾಭಾರತದ ದೃಶ್ಯಗಳು… ಸಾಲು ಸಾಲಾಗಿ.",
+   "shot": 4
+  },
+  {
+   "text": "ಆದರೆ ಇಲ್ಲಿನ ಅತ್ಯಂತ ವಿಶೇಷ ವಿಷಯ ಬಹಳ ಜನಕ್ಕೆ ಗೊತ್ತಿಲ್ಲ.",
+   "shot": 5,
+   "pause_after": 0.4
+  },
+  {
+   "text": "ಕೆಲವು ಶಿಲ್ಪಗಳ ಕೆಳಗೆ, ಅವುಗಳನ್ನು ಕೆತ್ತಿದ ಶಿಲ್ಪಿಗಳ ಹೆಸರುಗಳಿವೆ!",
+   "shot": 3,
+   "card": "ಶಿಲ್ಪಿಗಳ ಸಹಿ"
+  },
+  {
+   "text": "ಮಲ್ಲಿತಮ್ಮ ಎಂಬ ಶಿಲ್ಪಿಯ ಹೆಸರು ಇಲ್ಲಿ ಹಲವು ಶಿಲ್ಪಗಳ ಮೇಲೆ ಕಾಣಿಸುತ್ತದೆ.",
+   "shot": 7,
+   "card": "ಮಲ್ಲಿತಮ್ಮ"
+  },
+  {
+   "text": "ಮೃದುವಾದ ಬಳಪದ ಕಲ್ಲಿನಲ್ಲಿ ಕೆತ್ತಿದ್ದರಿಂದ, ಆಭರಣಗಳ ಸೂಕ್ಷ್ಮ ವಿವರಗಳೂ ಉಳಿದಿವೆ.",
+   "shot": 7,
+   "card": "ಬಳಪದ ಕಲ್ಲು"
+  },
+  {
+   "text": "ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತಮೂರರಲ್ಲಿ ಬೇಲೂರು, ಹಳೇಬೀಡು ಜೊತೆ ಇದೂ ಯುನೆಸ್ಕೋ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣವಾಯಿತು.",
+   "shot": 0,
+   "card": "UNESCO · 2023"
+  },
+  {
+   "text": "ರಾಜರ ಹೆಸರು ಮರೆಯಾಗಬಹುದು… ಆದರೆ ಕಲಾವಿದನ ಸಹಿ ಕಲ್ಲಿನಲ್ಲಿ ಶಾಶ್ವತ.",
+   "shot": 5,
+   "pause_after": 0.4
+  },
+  {
+   "text": "ನೀವು ಸೋಮನಾಥಪುರಕ್ಕೆ ಹೋಗಿದ್ದೀರಾ? ಕಾಮೆಂಟ್ ಮಾಡಿ. ಕರುನಾಡ ಕೈಗನ್ನಡಿ ಫಾಲೋ ಮಾಡಿ.",
+   "shot": 2
+  }
+ ],
+ "shots": [
+  {
+   "q": [
+    "Chennakesava Temple Somanathapura",
+    "Keshava temple Somanathapura"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura temple star shaped",
+    "Somanathapura jagati"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura",
+    "Somanathapura temple"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura sculpture",
+    "Somanathapura carving"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura frieze",
+    "Somanathapura elephants frieze"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura temple ceiling",
+    "Somanathapura ceiling"
+   ]
+  },
+  {
+   "q": [
+    "Somanathapura vimana",
+    "Somanathapura shrine tower"
+   ]
+  },
+  {
+   "q": [
+    "Hoysala sculpture",
+    "Somanathapura deity sculpture"
+   ]
+  }
+ ],
+ "caption": "ಕಲ್ಲಿನ ಮೇಲೆ ಶಿಲ್ಪಿಗಳ ಸಹಿ – 750 ವರ್ಷಗಳ ನಂತರವೂ! ✍️\nಹೊಯ್ಸಳರ ಸೋಮನಾಥಪುರ ಕೇಶವ ದೇವಾಲಯ – ನಕ್ಷತ್ರಾಕಾರದ ಜಗಲಿ, ತ್ರಿಕೂಟ ಗರ್ಭಗುಡಿ, ಶಿಲ್ಪಿ ಮಲ್ಲಿತಮ್ಮನ ಸಹಿ, ಯುನೆಸ್ಕೋ 2023.\nನೀವು ಸೋಮನಾಥಪುರಕ್ಕೆ ಹೋಗಿದ್ದೀರಾ? 👇\n\nPhotos: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #Somanathapura #Hoysala #UNESCO #Mysuru #ಸೋಮನಾಥಪುರ"
+}

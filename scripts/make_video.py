@@ -149,47 +149,85 @@ def commons_search(query, n=25):
     return out
 
 
-def fetch_photos(shots, outdir):
-    import requests
+def fetch_photos(shots, outdir, want=None):
+    """One photo per shot, or up to want[k] different photos of the same scene (for quick cuts).
+    Each entry is the first photo; entry["variants"] lists all photos found for that shot."""
     used, got = set(), []
     for k, s in enumerate(shots):
-        chosen = None
+        n = max(1, (want or {}).get(k, 1))
+        chosen = []
         for q in s.get("q", []):
             try:
                 for c in commons_search(q):
-                    if c["title"] not in used:
-                        chosen = c; break
+                    if c["title"] not in used and all(c["title"] != x["title"] for x in chosen):
+                        chosen.append(c)
+                        if len(chosen) >= n:
+                            break
             except Exception as e:
                 log(f"search failed '{q}': {e}")
-            if chosen:
+            if len(chosen) >= n:
                 break
         if not chosen:
             have = [g for g in got if g]
             again = have[k % len(have)] if have else None      # spread repeats over all earlier photos
             log(f"shot {k}: no free photo found, reusing an earlier one")
             got.append(again); continue
-        used.add(chosen["title"])
-        path = outdir / f"photo_{k:02d}.jpg"
-        r = polite_get(chosen["url"], timeout=120)
-        path.write_bytes(r.content)
-        chosen["path"] = path
-        log(f"shot {k}: {chosen['title']} ({chosen['licence']}, {chosen['artist']})")
-        got.append(chosen)
+        for v, c in enumerate(chosen):
+            used.add(c["title"])
+            path = outdir / f"photo_{k:02d}_{v}.jpg"
+            path.write_bytes(polite_get(c["url"], timeout=120).content)
+            c["path"] = path
+            log(f"shot {k}.{v}: {c['title']} ({c['licence']}, {c['artist']})")
+        chosen[0]["variants"] = chosen
+        got.append(chosen[0])
     return got
 
 
-def test_photos(shots, outdir):
+def test_photos(shots, outdir, want=None):
     from PIL import Image, ImageDraw
     got = []
     for k, _ in enumerate(shots):
-        p = outdir / f"photo_{k:02d}.jpg"
-        im = Image.new("RGB", (1600, 1100 if k % 2 else 2000), (60 + 20 * k % 160, 40 + 15 * k % 120, 30))
-        dr = ImageDraw.Draw(im)
-        for i in range(0, 1600, 100):
-            dr.line([(i, 0), (i + 600, 2000)], fill=(120, 90, 60), width=6)
-        im.save(p, quality=90)
-        got.append({"path": p, "title": f"Test photo {k}", "licence": "CC BY-SA 4.0", "artist": "Test", "page": ""})
+        vs = []
+        for v in range(max(1, (want or {}).get(k, 1))):
+            p = outdir / f"photo_{k:02d}_{v}.jpg"
+            im = Image.new("RGB", (1600, 1100 if (k + v) % 2 else 2000), ((60 + 20 * k + 70 * v) % 200, (40 + 15 * k) % 120, 30 + 40 * v))
+            dr = ImageDraw.Draw(im)
+            for i in range(0, 1600, 100):
+                dr.line([(i, 0), (i + 600, 2000)], fill=(120, 90, 60), width=6)
+            dr.text((80, 80), f"shot {k}.{v}", fill=(255, 255, 255))
+            im.save(p, quality=90)
+            vs.append({"path": p, "title": f"Test photo {k}.{v}", "licence": "CC BY-SA 4.0", "artist": "Test", "page": ""})
+        vs[0]["variants"] = vs
+        got.append(vs[0])
     return got
+
+
+def cut_plan(phrases, segs, end_start, cut_max):
+    """Quick-cut timeline: one run per stretch of lines on the same shot (a shot can come back later),
+    and every run longer than cut_max split into ~3-4.5 s pieces. Returns [(shot, start, end, n)],
+    n = how many times this shot has been shown before (picks the next photo / camera move)."""
+    import math
+    runs = []
+    for i, ph in enumerate(phrases):
+        k = ph.get("shot", 0)
+        st = 0.0 if i == 0 else segs[i][0]
+        if runs and runs[-1][0] == k:
+            continue
+        if runs:
+            runs[-1][2] = st
+        runs.append([k, st, None])
+    runs[-1][2] = end_start
+    plan, seen = [], {}
+    for k, st, en in runs:
+        L = en - st
+        n = max(1, round(L / 3.8))
+        if L / n > cut_max:
+            n = math.ceil(L / cut_max)
+        for m in range(n):
+            a, b = st + L * m / n, st + L * (m + 1) / n
+            plan.append((k, round(a, 3), round(b, 3), seen.get(k, 0)))
+            seen[k] = seen.get(k, 0) + 1
+    return plan
 
 
 # ---------------------------------------------------------------- AI-imagined scenes (clips/<topic>/<NN>.mp4)
@@ -569,7 +607,16 @@ def main():
     total_dur = end_start + END_CARD
 
     # 3. photos and shots
-    photos = test_photos(shots, WORK) if a.test else fetch_photos(shots, WORK)
+    # Topics written with a 6-second hook ("hook_phrases") or "cut_every" get quick cuts: a new photo or
+    # camera move every ~3-4.5 s, with up to 3 different photos per scene. Older topics: one photo per shot.
+    cut_max = float(topic.get("cut_every", 4.5 if topic.get("hook_phrases") else 0) or 0)
+    plan = cut_plan(phrases, segs, end_start, cut_max) if cut_max else None
+    want = {}
+    if plan:
+        for k, *_ in plan:
+            want[k] = min(3, want.get(k, 0) + 1)
+        log(f"quick cuts: {len(plan)} cuts in {end_start:.0f}s (about every {end_start / len(plan):.1f}s)")
+    photos = test_photos(shots, WORK, want) if a.test else fetch_photos(shots, WORK, want)
     shot_start = {}
     for i, ph in enumerate(phrases):
         shot_start.setdefault(ph.get("shot", 0), segs[i][0] if i else 0.0)
@@ -628,8 +675,10 @@ def main():
         motion = []
         log("opening: hook screen over the first 3D camera shot")
 
-    for j, (k, st) in enumerate(order):
-        en = order[j + 1][1] if j + 1 < len(order) else end_start
+    if not plan:
+        plan = [(k, st, order[j + 1][1] if j + 1 < len(order) else end_start, 0) for j, (k, st) in enumerate(order)]
+    prev_path = None
+    for j, (k, st, en, n_seen) in enumerate(plan):
         if j == 0 and intro:
             st = intro
             if en - st < 0.3:           # the whole first slot went to the moving shots
@@ -653,6 +702,11 @@ def main():
             p = next((x for x in photos if x), None)
         if p is None:
             raise SystemExit(f"shot {k}: no AI clip and no photo - add 'q' search words or upload the clip")
+        vs = p.get("variants") or [p]
+        p = vs[n_seen % len(vs)]
+        if p["path"] == prev_path and len(vs) > 1:        # never the same photo twice in a row
+            p = vs[(n_seen + 1) % len(vs)]
+        prev_path = p["path"]
         camera_shot(p["path"], en - st, j, clip, a.test)
         clips.append(clip)
         credits.append({"text": f"Photo: {p['artist']} · {p['licence']} · Wikimedia Commons" if not a.test else "Photo: test",
