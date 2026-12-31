@@ -127,13 +127,30 @@ def tts_test(phrases, outdir):
 
 # ---------------------------------------------------------------- photos
 def commons_search(query, n=25):
-    import requests
-    r = polite_get("https://commons.wikimedia.org/w/api.php", timeout=60, params={
-        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
-        "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
-        "iiurlwidth": 1600})
-    r.raise_for_status()
-    pages = (r.json().get("query") or {}).get("pages") or {}
+    """Wikimedia photo search. When many videos run at once Wikimedia sometimes answers with an error
+    (rate limit) or an empty page instead of results: wait and ask again, up to 5 times."""
+    params = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
+              "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+              "iiurlwidth": 1600, "maxlag": 5}
+    pages, wait, empty = {}, 8.0, 0
+    for attempt in range(6):
+        r = polite_get("https://commons.wikimedia.org/w/api.php", timeout=60, params=params)
+        try:
+            data = r.json()
+        except ValueError:
+            data = {"error": {"code": "not-json"}}
+        if "error" in data:
+            log(f"Wikimedia search '{query}': {data['error'].get('code', 'error')} - waiting {wait:.0f}s ({attempt + 1}/5)")
+        else:
+            pages = (data.get("query") or {}).get("pages") or {}
+            empty = 0 if pages else empty + 1
+            if pages or empty >= 2:          # a real "no results" answer twice in a row: accept it
+                break
+            log(f"Wikimedia search '{query}': empty answer - waiting {wait:.0f}s and asking again")
+        if attempt == 5:
+            break
+        time.sleep(wait)
+        wait = min(wait * 2, 90.0)
     out = []
     for p in sorted(pages.values(), key=lambda x: x.get("index", 99)):
         ii = (p.get("imageinfo") or [{}])[0]
@@ -617,6 +634,12 @@ def main():
             want[k] = min(3, want.get(k, 0) + 1)
         log(f"quick cuts: {len(plan)} cuts in {end_start:.0f}s (about every {end_start / len(plan):.1f}s)")
     photos = test_photos(shots, WORK, want) if a.test else fetch_photos(shots, WORK, want)
+    if not a.test and sum(1 for x in photos if x) < max(1, len(shots) // 2):
+        log("Wikimedia gave photos for fewer than half the scenes - waiting 90s and trying again")
+        time.sleep(90)
+        again = fetch_photos(shots, WORK, want)
+        if sum(1 for x in again if x) > sum(1 for x in photos if x):
+            photos = again
     shot_start = {}
     for i, ph in enumerate(phrases):
         shot_start.setdefault(ph.get("shot", 0), segs[i][0] if i else 0.0)
