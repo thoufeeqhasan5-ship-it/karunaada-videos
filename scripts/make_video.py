@@ -221,7 +221,7 @@ def test_photos(shots, outdir, want=None):
 
 def cut_plan(phrases, segs, end_start, cut_max):
     """Quick-cut timeline: one run per stretch of lines on the same shot (a shot can come back later),
-    and every run longer than cut_max split into ~3-4.5 s pieces. Returns [(shot, start, end, n)],
+    and every run longer than cut_max split into ~5-7 s pieces. Returns [(shot, start, end, n)],
     n = how many times this shot has been shown before (picks the next photo / camera move)."""
     import math
     runs = []
@@ -237,7 +237,7 @@ def cut_plan(phrases, segs, end_start, cut_max):
     plan, seen = [], {}
     for k, st, en in runs:
         L = en - st
-        n = max(1, round(L / 3.8))
+        n = max(1, round(L / 5.5))
         if L / n > cut_max:
             n = math.ceil(L / cut_max)
         for m in range(n):
@@ -494,6 +494,12 @@ def camera_shot(photo, seconds, idx, dst, test=False, fast=False):
         else:
             mode = ["push", "rise", "push_side", "pull"][idx % 4]
         amp = 1.6 if fast else 1.0
+        # Gentle, steady camera: the move is capped by speed, not stretched over the whole photo, so a short
+        # shot of a wide photo drifts a little instead of sweeping edge to edge. (Limits per second of shot.)
+        slow = min(1.0, seconds / 8.0)
+        pan_half = min(room_x * 0.92, 0.045 * W * seconds)       # full sideways travel ~0.09 W per second
+        rise_half = min(room_y * 0.9, 0.022 * H * seconds)       # full vertical travel ~0.044 H per second
+        zk = 0.55 + 0.45 * slow                                  # zoom and depth effect smaller on short shots
         proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                                  "-r", str(FPS), "-i", "-", "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                                  "-crf", "19", str(dst)], stdin=subprocess.PIPE)
@@ -503,21 +509,21 @@ def camera_shot(photo, seconds, idx, dst, test=False, fast=False):
             zoom, cx, cy, par_x, par_y, dz = 1.0, cw / 2.0, ch / 2.0, 0.0, 0.0, 0.0
             if mode in ("pan_r", "pan_l", "pan_r_in"):       # travel across a wide photo
                 dirn = -1 if mode == "pan_l" else 1
-                cx = cw / 2.0 + dirn * (-1 + 2 * e) * room_x * 0.92
-                zoom = 1.0 + (0.10 * e if mode == "pan_r_in" else 0.0)
-                par_x = dirn * (-1 + 2 * e) * 0.07 * W * amp     # near objects slide past faster
+                cx = cw / 2.0 + dirn * (-1 + 2 * e) * pan_half
+                zoom = 1.0 + (0.08 * zk * e if mode == "pan_r_in" else 0.0)
+                par_x = dirn * (-1 + 2 * e) * 0.05 * zk * W * amp   # near objects slide past faster
             elif mode == "push":                             # dolly in: near objects grow faster
-                zoom, dz = 1.0 + 0.16 * e * amp, 0.18 * e * amp
+                zoom, dz = 1.0 + 0.12 * zk * e * amp, 0.14 * zk * e * amp
             elif mode == "rise":                             # crane up
-                cy = ch / 2.0 + (1 - 2 * e) * room_y * 0.9
-                par_y = (1 - 2 * e) * 0.06 * H * amp
+                cy = ch / 2.0 + (1 - 2 * e) * rise_half
+                par_y = (1 - 2 * e) * 0.04 * zk * H * amp
                 zoom = 1.04
             elif mode == "push_side":                        # push in while drifting sideways
-                zoom, dz = 1.0 + 0.12 * e * amp, 0.12 * e * amp
-                cx = cw / 2.0 + (-1 + 2 * e) * room_x * 0.8
-                par_x = (-1 + 2 * e) * 0.05 * W * amp
+                zoom, dz = 1.0 + 0.09 * zk * e * amp, 0.10 * zk * e * amp
+                cx = cw / 2.0 + (-1 + 2 * e) * min(room_x * 0.8, 0.8 * pan_half)
+                par_x = (-1 + 2 * e) * 0.035 * zk * W * amp
             else:                                            # pull back: reveal
-                zoom, dz = 1.18 - 0.16 * e, 0.18 * (1 - e)
+                zoom, dz = 1.0 + 0.13 * zk * (1 - e), 0.15 * zk * (1 - e)
             # where each output pixel looks in the canvas (without depth), then add the depth effect
             bx = cx + ox / zoom
             by = cy + oy / zoom
@@ -626,7 +632,7 @@ def main():
     # 3. photos and shots
     # Topics written with a 6-second hook ("hook_phrases") or "cut_every" get quick cuts: a new photo or
     # camera move every ~3-4.5 s, with up to 3 different photos per scene. Older topics: one photo per shot.
-    cut_max = float(topic.get("cut_every", 4.5 if topic.get("hook_phrases") else 0) or 0)
+    cut_max = float(topic.get("cut_every", 7.5 if topic.get("hook_phrases") else 0) or 0)
     plan = cut_plan(phrases, segs, end_start, cut_max) if cut_max else None
     want = {}
     if plan:
