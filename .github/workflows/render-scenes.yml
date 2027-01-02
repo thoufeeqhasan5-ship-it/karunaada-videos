@@ -1,0 +1,83 @@
+name: Render 3D scenes
+
+# Renders every renders/<topic>/shot_NN.py scene as one realistic still (Blender Cycles), all scenes in
+# parallel on separate machines, then saves them as renders/<topic>/shot_NN.jpg. After this finishes,
+# run "Make Karunaada video" for the same topic: those shots use the 3D pictures (with slow camera moves).
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic number (folder in renders/, e.g. 62)"
+        required: true
+        default: "62"
+      quality:
+        description: "final = full quality (~15-60 min) · draft = quick low-res check (~3-10 min)"
+        type: choice
+        options: [final, draft]
+        default: final
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      scenes: ${{ steps.s.outputs.scenes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          ls renders/${{ inputs.topic }}/shot_*.py >/dev/null 2>&1 || { echo "No scene scripts in renders/${{ inputs.topic }}/"; exit 1; }
+          echo "scenes=$(ls renders/${{ inputs.topic }}/shot_*.py | xargs -n1 basename | sed 's/\.py$//' | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: ${{ fromJson(needs.list.outputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (as the bpy Python package)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==5.3.1
+      - name: Render ${{ matrix.scene }}
+        run: |
+          mkdir -p out
+          if [ "${{ inputs.quality }}" = "draft" ]; then SIZE="540 960 24"; else SIZE="1080 1920 96"; fi
+          python renders/${{ inputs.topic }}/${{ matrix.scene }}.py out/${{ matrix.scene }}.jpg $SIZE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.scene }}
+          path: out/${{ matrix.scene }}.jpg
+          retention-days: 7
+
+  save:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+          merge-multiple: true
+      - name: Save renders to the repository
+        run: |
+          ls art/*.jpg >/dev/null 2>&1 || { echo "No scene rendered"; exit 1; }
+          mkdir -p renders/${{ inputs.topic }}
+          cp art/*.jpg renders/${{ inputs.topic }}/
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add renders/${{ inputs.topic }}/*.jpg
+          git commit -m "3D renders for topic ${{ inputs.topic }} (${{ inputs.quality }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

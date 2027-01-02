@@ -171,6 +171,8 @@ def fetch_photos(shots, outdir, want=None):
     Each entry is the first photo; entry["variants"] lists all photos found for that shot."""
     used, got = set(), []
     for k, s in enumerate(shots):
+        if not s.get("q"):                      # rendered 3D scene or AI clip only: nothing to search
+            got.append(None); continue
         n = max(1, (want or {}).get(k, 1))
         chosen = []
         for q in s.get("q", []):
@@ -249,6 +251,22 @@ def cut_plan(phrases, segs, end_start, cut_max):
 
 # ---------------------------------------------------------------- AI-imagined scenes (clips/<topic>/<NN>.mp4)
 AI_LABEL = "AI ಕಲ್ಪನೆ · AI-imagined scene"
+RENDER_LABEL = "3D ಪುನರ್ನಿರ್ಮಾಣ · 3D reconstruction"
+
+
+def rendered_photos(topic_id, n_shots):
+    """3D scenes rendered by the 'Render 3D scenes' workflow: renders/<topic>/shot_NN.jpg (and shot_NN_b.jpg ...).
+    A shot with a rendered picture uses it instead of searching Wikimedia."""
+    d = ROOT / "renders" / str(topic_id)
+    got = {}
+    for k in range(n_shots):
+        fs = sorted(d.glob(f"shot_{k:02d}*.jpg"))
+        if fs:
+            vs = [{"path": f, "title": f"3D reconstruction ({f.name})", "licence": "own work",
+                   "artist": "Karunaada Kaigannadi", "page": "", "render": True} for f in fs]
+            vs[0]["variants"] = vs
+            got[k] = vs[0]
+    return got
 
 
 def ai_clip_path(topic_id, shot):
@@ -639,13 +657,20 @@ def main():
         for k, *_ in plan:
             want[k] = min(3, want.get(k, 0) + 1)
         log(f"quick cuts: {len(plan)} cuts in {end_start:.0f}s (about every {end_start / len(plan):.1f}s)")
-    photos = test_photos(shots, WORK, want) if a.test else fetch_photos(shots, WORK, want)
-    if not a.test and sum(1 for x in photos if x) < max(1, len(shots) // 2):
+    rendered = rendered_photos(topic["id"], len(shots))
+    if rendered:
+        log(f"3D rendered scenes for shots {sorted(rendered)} (renders/{topic['id']}/)")
+    search = [({**s, "q": []} if k in rendered else s) for k, s in enumerate(shots)]
+    photos = test_photos(search, WORK, want) if a.test else fetch_photos(search, WORK, want)
+    to_find = [k for k, s in enumerate(search) if s.get("q")]
+    if not a.test and to_find and sum(1 for k in to_find if photos[k]) < max(1, len(to_find) // 2):
         log("Wikimedia gave photos for fewer than half the scenes - waiting 90s and trying again")
         time.sleep(90)
-        again = fetch_photos(shots, WORK, want)
+        again = fetch_photos(search, WORK, want)
         if sum(1 for x in again if x) > sum(1 for x in photos if x):
             photos = again
+    for k, r in rendered.items():
+        photos[k] = r
     shot_start = {}
     for i, ph in enumerate(phrases):
         shot_start.setdefault(ph.get("shot", 0), segs[i][0] if i else 0.0)
@@ -738,7 +763,8 @@ def main():
         prev_path = p["path"]
         camera_shot(p["path"], en - st, j, clip, a.test)
         clips.append(clip)
-        credits.append({"text": f"Photo: {p['artist']} · {p['licence']} · Wikimedia Commons" if not a.test else "Photo: test",
+        credits.append({"text": RENDER_LABEL if p.get("render") else
+                        (f"Photo: {p['artist']} · {p['licence']} · Wikimedia Commons" if not a.test else "Photo: test"),
                         "start": round(st, 3), "end": round(en, 3)})
     # end card background (black) is drawn by the overlay
     lst = WORK / "clips.txt"
@@ -791,7 +817,8 @@ def main():
          "-movflags", "+faststart", OUT / "video.mp4"])
 
     (OUT / "caption.txt").write_text(topic.get("caption", ""), encoding="utf-8")
-    (OUT / "credits.txt").write_text(("Scenes marked 'AI ಕಲ್ಪನೆ' are AI-generated imagination, not real footage.\n" if any(c["text"] == AI_LABEL for c in credits) else "") + "\n".join(
+    (OUT / "credits.txt").write_text(("Scenes marked 'AI ಕಲ್ಪನೆ' are AI-generated imagination, not real footage.\n" if any(c["text"] == AI_LABEL for c in credits) else "") +
+        ("Scenes marked '3D ಪುನರ್ನಿರ್ಮಾಣ' are 3D reconstructions made in Blender, not photographs.\n" if any(c["text"] == RENDER_LABEL for c in credits) else "") + "\n".join(
         f"{p['title']} — {p['artist']} — {p['licence']} — {p['page']}" for p in list(motion) + [x for x in photos if x]),
         encoding="utf-8")
     log(f"done: out/video.mp4 ({total_dur:.1f}s), voice: {'own recording' if own else a.speaker}")
