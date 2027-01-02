@@ -92,46 +92,57 @@
   },
   {
    "q": [
-    "Tipu's Tiger organ",
-    "Tipu's Tiger keyboard"
+    "Tipu's Tiger",
+    "Tipu's Tiger side view"
    ]
   },
   {
    "q": [
     "Srirangapatna fort",
     "Srirangapatna"
-   ]
+   ],
+   "ai": "04",
+   "ai_prompt": "Massive dark granite ramparts and round bastions of Srirangapatna fort on the Kaveri river at dusk in 1799, thick smoke columns rising slowly from inside the fort, distant orange fire glow, flashes of cannon fire, calm river reflecting the walls in the foreground, slow push-in"
   },
   {
    "q": [
     "Tipu Sultan throne tiger head",
     "Tipu Sultan tiger finial"
-   ]
+   ],
+   "ai": "03",
+   "ai_prompt": "Interior of an 18th-century Indo-Islamic royal durbar hall in Mysore, rows of carved teak pillars with gilded bands, walls painted with orange and black tiger stripes, a golden octagonal throne under a small canopy at the far end, oil lamps flickering, beams of sunlight through arched windows with floating dust, slow dolly forward"
   },
   {
    "q": [
-    "Victoria and Albert Museum",
-    "V&A museum London"
+    "Victoria and Albert Museum exterior",
+    "Victoria and Albert Museum building"
    ]
   },
   {
    "q": [
     "Daria Daulat Bagh",
     "Daria Daulat Bagh Srirangapatna"
-   ]
+   ],
+   "ai": "02",
+   "ai_prompt": "18th-century Mysore palace workshop, skilled Indian craftsmen in white dhotis and turbans carving and painting a life-size wooden tiger sculpture, wood shavings, brass tools, warm window light, quiet focused work, slow pan"
   },
   {
    "q": [
     "Bengal tiger",
     "tiger India"
-   ]
+   ],
+   "ai": "01",
+   "ai_prompt": "A majestic Bengal tiger walking slowly through tall golden grass in an Indian forest at sunrise, mist, sunlight rim-lighting its fur, it turns its head towards the camera, slow tracking shot"
   },
   {
    "q": [
     "East Indiaman ship painting",
     "East India Company ship"
-   ]
+   ],
+   "ai": "05",
+   "ai_prompt": "An 18th-century East India Company sailing ship with billowing canvas sails crossing the open ocean at sunset, gentle swell, golden light on the sails and water, seabirds, slow aerial drift alongside the ship"
   }
  ],
- "caption": "ಘರ್ಜಿಸುವ ಮರದ ಹುಲಿ – ಈಗ ಲಂಡನ್‌ನಲ್ಲಿ! 🐅\nಟಿಪ್ಪು ಸುಲ್ತಾನನಿಗಾಗಿ ಮಾಡಿದ ಯಾಂತ್ರಿಕ ಹುಲಿ, ಒಳಗೊಂದು ಆರ್ಗನ್ ವಾದ್ಯ, ಮತ್ತು ಅದು ಇಂಗ್ಲೆಂಡಿಗೆ ಹೋದ ಕಥೆ.\nಟಿಪ್ಪುವಿನ ಹುಲಿಯ ಬಗ್ಗೆ ನೀವು ಕೇಳಿದ್ದೀರಾ? 👇\n\n🎬 ಕೆಲವು ದೃಶ್ಯಗಳು 3D ಪುನರ್ನಿರ್ಮಾಣ (3D reconstruction). ನಿಜವಾದ ಹುಲಿಯ ಫೋಟೋಗಳು: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #TipusTiger #TipuSultan #Srirangapatna #VAMuseum #ಟಿಪ್ಪುವಿನಹುಲಿ"
+ "caption": "ಘರ್ಜಿಸುವ ಮರದ ಹುಲಿ – ಈಗ ಲಂಡನ್‌ನಲ್ಲಿ! 🐅\nಟಿಪ್ಪು ಸುಲ್ತಾನನಿಗಾಗಿ ಮಾಡಿದ ಯಾಂತ್ರಿಕ ಹುಲಿ, ಒಳಗೊಂದು ಆರ್ಗನ್ ವಾದ್ಯ, ಮತ್ತು ಅದು ಇಂಗ್ಲೆಂಡಿಗೆ ಹೋದ ಕಥೆ.\nಟಿಪ್ಪುವಿನ ಹುಲಿಯ ಬಗ್ಗೆ ನೀವು ಕೇಳಿದ್ದೀರಾ? 👇\n\n🎬 ಕೆಲವು ದೃಶ್ಯಗಳು AI ಕಲ್ಪನೆ (AI-imagined scenes). ನಿಜವಾದ ಹುಲಿಯ ಫೋಟೋಗಳು: Wikimedia Commons (credits shown in the video)\n\n#ಕರುನಾಡಕೈಗನ್ನಡಿ #ಕನ್ನಡ #ಕರ್ನಾಟಕ #KarnatakaHistory #Kannada #Reels #TipusTiger #TipuSultan #Srirangapatna #VAMuseum #ಟಿಪ್ಪುವಿನಹುಲಿ",
+ "ai_style": "cinematic, photorealistic, historically accurate late 18th-century South India, natural warm light, 35mm film look, shallow depth of field, gentle slow camera movement, no text"
 }

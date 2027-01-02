@@ -176,9 +176,15 @@ def fetch_photos(shots, outdir, want=None):
         n = max(1, (want or {}).get(k, 1))
         chosen = []
         for q in s.get("q", []):
+            words = {w for w in re.findall(r"[a-z]{4,}", q.lower())} - {"with", "from", "india", "indian", "view", "temple", "museum"}
             try:
                 for c in commons_search(q):
-                    if c["title"] not in used and all(c["title"] != x["title"] for x in chosen):
+                    if c["title"] in used or any(c["title"] == x["title"] for x in chosen):
+                        continue
+                    title = re.sub(r"[^a-z]+", " ", c["title"].lower())
+                    if chosen and words and not any(w in title for w in words):
+                        continue                  # 2nd/3rd photo of a scene must really be about it
+                    if True:
                         chosen.append(c)
                         if len(chosen) >= n:
                             break
